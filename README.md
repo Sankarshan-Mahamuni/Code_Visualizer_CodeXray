@@ -44,24 +44,24 @@
 
 ```mermaid
 flowchart TD
-    User["👨‍💻 Student / Developer"] -->|Types Code| Frontend["Frontend UI (Vanilla JS + CSS Canvas)"]
-    Frontend -->|POST /api/execute| Server["Go Backend Server (:8080)"]
+    User["Student / Developer"] -->|"Types Code"| Frontend["Frontend UI - Web Canvas"]
+    Frontend -->|"POST /api/execute"| Server["Go Backend Server (:8080)"]
     
-    subgraph Execution Engine
-        Server -->|Spawn Subprocess| Tracer["Language Tracer Engine"]
-        Tracer -->|AST Tracing| PyTracer["python_tracer.py"]
-        Tracer -->|JVM Inspection| JavaTracer["java_tracer.java"]
-        PyTracer -->|JSON Trace Events| Server
-        JavaTracer -->|JSON Trace Events| Server
+    subgraph Execution_Engine["Execution Engine"]
+        Server -->|"Spawn Process"| Tracer["Language Tracer Engine"]
+        Tracer -->|"AST Tracing"| PyTracer["python_tracer.py"]
+        Tracer -->|"JVM Inspection"| JavaTracer["java_tracer.java"]
+        PyTracer -->|"JSON Trace Events"| Server
+        JavaTracer -->|"JSON Trace Events"| Server
     end
 
-    subgraph AI Tutor Integration
-        Server -->|Prompt with Verified Steps| Gemini["Google Gemini GenAI SDK"]
-        Gemini -->|Step-by-step Insights| Server
+    subgraph AI_Tutor["AI Tutor Integration"]
+        Server -->|"Verified Steps"| Gemini["Google Gemini GenAI SDK"]
+        Gemini -->|"Step-by-step Insights"| Server
     end
 
-    Server -->|ExecutionResponse (Events + Memory + AI)| Frontend
-    Frontend -->|Interactive Stepping| User
+    Server -->|"Execution Trace & AI Explanations"| Frontend
+    Frontend -->|"Interactive Stepping"| User
 ```
 
 ---
