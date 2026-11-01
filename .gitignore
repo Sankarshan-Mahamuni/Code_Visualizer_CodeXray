@@ -1,0 +1,46 @@
+# Environment & Secrets
+.env
+*.env
+.env.local
+
+# Binaries & Executables
+backend/code-visualizer
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.out
+
+# Go build artifacts
+bin/
+dist/
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+.pytest_cache/
+env/
+venv/
+.venv/
+
+# Java artifacts
+*.class
+*.jar
+*.war
+*.ear
+
+# Runtime temporary files
+backend/temp_*
+backend/node_output.json
+*.log
+.DS_Store
+Thumbs.db
+
+# IDE & Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
