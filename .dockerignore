@@ -1,0 +1,11 @@
+.git
+.env
+*.env
+.env.local
+backend/code-visualizer
+*.exe
+__pycache__/
+*.class
+*.log
+.vscode/
+.idea/

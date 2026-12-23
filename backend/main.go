@@ -175,18 +175,31 @@ func healthHandler(w http.ResponseWriter, r *http.Request) {
 // FRONTEND
 // ============================================================
 
+func frontendPathFor(name string) string {
+	candidates := []string{
+		filepath.Join("frontend", name),
+		filepath.Join("..", "frontend", name),
+	}
+	for _, candidate := range candidates {
+		if _, err := os.Stat(candidate); err == nil {
+			return candidate
+		}
+	}
+	return filepath.Join("..", "frontend", name)
+}
+
 func frontendHandler(w http.ResponseWriter, r *http.Request) {
 
 	switch r.URL.Path {
 
 	case "/":
-		http.ServeFile(w, r, "../frontend/index.html")
+		http.ServeFile(w, r, frontendPathFor("index.html"))
 
 	case "/style.css":
-		http.ServeFile(w, r, "../frontend/style.css")
+		http.ServeFile(w, r, frontendPathFor("style.css"))
 
 	case "/app.js":
-		http.ServeFile(w, r, "../frontend/app.js")
+		http.ServeFile(w, r, frontendPathFor("app.js"))
 
 	default:
 		http.NotFound(w, r)
@@ -972,6 +985,11 @@ func main() {
 	// START SERVER
 	// --------------------------------------------------------
 
+	port := strings.TrimSpace(os.Getenv("PORT"))
+	if port == "" {
+		port = "8080"
+	}
+
 	fmt.Println(
 		"========================================",
 	)
@@ -980,8 +998,9 @@ func main() {
 		"Code Execution Visualizer",
 	)
 
-	fmt.Println(
-		"Server running on http://localhost:8080",
+	fmt.Printf(
+		"Server running on http://localhost:%s\n",
+		port,
 	)
 
 	fmt.Println(
@@ -989,7 +1008,7 @@ func main() {
 	)
 
 	err = http.ListenAndServe(
-		":8080",
+		":"+port,
 		nil,
 	)
 
